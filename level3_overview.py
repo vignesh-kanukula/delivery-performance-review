@@ -10,13 +10,13 @@ errors = []
 loaded = []
 seen = set()
 for r in deliveries:
-    # 1. duplicate check   (you have this)
+    # # 1. skip duplicates
     if r['delivery_id'] in seen:
         errors.append({'delivery_id': r['delivery_id'], 'reason': 'duplicate'})
         continue
     seen.add(r['delivery_id'])
 
-    # 2. order_time check
+    # 2. skip bad order_time
     t = safe_date(r['order_time'], '%d/%m/%Y %H:%M')
     if t is None:
         errors.append({'delivery_id': r['delivery_id'], 'reason': 'bad order_time'})
@@ -33,41 +33,35 @@ for r in deliveries:
         errors.append({'delivery_id':r['delivery_id'], 'reason': 'impossible actual_min'})
         continue
 
+    # 5. trading day: 00:00–03:59 counts as the previous day
     if t.hour < 4:
         trade_day = t.date() - timedelta(days=1)
     else:
         trade_day = t.date()
 
-    # 5. passed everything → append to loaded
-     # 6. put the cleaned values back into the row, then keep it
+    # # 6. save cleaned values and keep the row
     r['order_time'] = t                    # real datetime, not text
     r['trade_day'] = trade_day             # new column
     r['actual_min'] = actual               # int
     r['promised_min'] = int(r['promised_min'])
     r['status'] = r['status'].strip().lower()
     loaded.append(r)
-#1. 12 keys are in drivers dict
-#2. 9 rows will get unkownn, d99 will get unkown and all 21 will surive 
-# d99 and unknown 
 
 with open('drivers.csv') as file:
     drivers = list(csv.DictReader(file))
-
 dict_drivers = {}
 for d in drivers:
     dict_drivers[d['driver_id']] = d['name']
-
 #dict_drivers = {d['driver_id']: d['name'] for d in drivers}
-for l in loaded:
-    l['driver_name'] = dict_drivers.get(l['driver_id'], 'unknown')
+for r in loaded:
+    r['driver_name'] = dict_drivers.get(r['driver_id'], 'unknown')
 
-
-missing = Counter(l['driver_id'] for l in loaded if l['driver_name'] == 'unknown')
 #predictions
 # delivered = 3426 from level 0
 # late = 1500 (40%) actual 1379
 # mean = around 30 actual 32.22
 # meadian = 28  actual 31.0
+
 delivered = [r for r in loaded if r['status'] == 'delivered']
 print(f'Delivered: {len(delivered)}')
 
