@@ -119,7 +119,7 @@ for slot, data in time_slots.items():
         'late_pct': round(late_pct,1),
         'avg_min': round(avg_min,1),
     })
-deliveries_30 = [d for d in slots if d['deliveries'] > 30]
+deliveries_30 = [d for d in slots if d['deliveries'] >= 30]
 ranked_slots = sorted(deliveries_30, key=lambda x: x['late_pct'], reverse=True)
 #The worst slots are Friday and Sunday, 5–9pm (up to 68% late): orders outrun drivers, 
 # which got worse after a full-time driver left on 31 Oct. 
