@@ -98,7 +98,7 @@ with open('reports/zone_late.csv', 'w', newline='') as file:
 time_slots = {}
 for d in delivered:
     slot_key = (d['trade_day'].strftime('%A'), d['order_time'].hour)
-    if not slot_key in time_slots:
+    if  slot_key not in time_slots:
         time_slots[slot_key] = {'deliveries': 0, 'late': 0, 'minutes':0}
     time_slots[slot_key]['deliveries'] += 1
     if d['actual_min'] > d['promised_min']:
@@ -123,7 +123,9 @@ deliveries_30 = [d for d in slots if d['deliveries'] >= 30]
 ranked_slots = sorted(deliveries_30, key=lambda x: x['late_pct'], reverse=True)
 #The worst slots are Friday and Sunday, 5–9pm (up to 68% late): orders outrun drivers, 
 # which got worse after a full-time driver left on 31 Oct. 
-# Fix: replace that driver and add peak-time driver cover on Fri/Sun evenings."
+# Fix: replace that driver and add peak-time driver cover on Fri/Sun evenings.
+# Zone D: average 45.7 min against a 40-min promise (78% late), so the promise looks unrealistic.
+#  Fix: promise 50 min for D, or a dedicated D driver at peak.
 os.makedirs('reports', exist_ok=True)
 with open('reports/worst_slots.csv', 'w', newline='') as file:
      writer = csv.DictWriter(file, fieldnames=['day', 'hour','deliveries','late','late_pct','avg_min'])
