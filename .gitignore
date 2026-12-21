@@ -1,0 +1,6 @@
+# generated database (rebuild with sql_load.py)
+*.db
+
+# Python cache files
+__pycache__/
+*.pyc

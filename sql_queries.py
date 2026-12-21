@@ -1,0 +1,49 @@
+import sqlite3
+conn = sqlite3.connect('deliveries.db')
+
+def run(sql):
+    for row in conn.execute(sql).fetchall():
+        print(row)
+    print()
+
+# for each week, how many deliveries, how many late, and the late %, in week order.
+# Restate: late pct from avg(late) by week, group by week and count(*) for number of deliveries
+# no need fro where and having
+# prediction for week 47 294,178,60 
+run("""
+SELECT week, COUNT(*) AS deliveries, SUM(late) AS late, round(AVG(late)*100,1) AS late_pct
+FROM deliveries
+GROUP BY week
+ORDER BY week 
+""")
+
+# each driver's deliveries, late count, late % and average minutes, only for drivers with 50 or more deliveries, worst late % first.
+#RESTATE: late pct for drivers with more than 50 deliveries, group by driver, use having to filter 
+# best driver tomasz, worst mateo
+run("""
+SELECT driver, COUNT(*) AS deliveries, SUM(late)AS late_count, ROUND(AVG(late)*100,1) AS late_pct, ROUND(AVG(actual_min),1) AS avg_min
+FROM deliveries
+GROUP BY driver
+HAVING COUNT(*) >= 50
+ORDER BY late_pct DESC
+
+""")
+
+#each zone's deliveries, late count, late % and average minutes, worst first.
+run("""
+SELECT zone, COUNT(*) AS deliveries, SUM(late) AS late, ROUND(AVG(late)*100,1) AS late_pct, ROUND(AVG(actual_min),1) AS avg_min
+FROM deliveries
+GROUP BY zone
+ORDER BY late_pct DESC
+
+""")
+
+#the 5 (weekday, hour) slots with the highest late %, only counting slots with 30 or more deliveries.
+run("""
+SELECT weekday, hour, COUNT(*) AS deliveries, ROUND(AVG(late)*100,1) AS late_pct
+FROM deliveries
+GROUP BY weekday, hour 
+HAVING COUNT(*) >= 30
+ORDER BY late_pct DESC
+LIMIT 5
+""")
