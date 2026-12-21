@@ -149,5 +149,10 @@ print('After: ', len(after_late) * 100 / len(after))
 with_mateo = after  = [d for d in delivered if 45 <= d['week'] <= 48]  
 after_late_mateo  = [d for d in with_mateo if d['actual_min'] > d['promised_min']]
 
-print('After: ', len(after_late_mateo) * 100 / len(with_mateo))
+print('After_late_with_mateo: ', len(after_late_mateo) * 100 / len(with_mateo))
+
+#"Late % rose from 32% to 50% even without Mateo, 
+# so the main cause isn't one slow driver. 
+# It started when Tomasz (the fastest driver) left on 31 Oct and wasn't replaced. 
+# Fix: replace the driver; also coach Mateo (74% late)."
 

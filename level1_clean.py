@@ -2,11 +2,7 @@ from collections import Counter
 import csv
 from helpers import safe_date,safe_int
 from datetime import timedelta
-# there are around 10-15 duplicate delivery ids are there
-# around 5-10 beacuse 3 null values and some formats
-# bad actual as of now 35 
-# 
-# 15 + 5 + 35 + 3686 = 3107 rough figures 
+
 with open('deliveries_q4.csv') as file:
     deliveries = list(csv.DictReader(file))
 
@@ -68,3 +64,8 @@ print('Rows read:', len(deliveries))
 print('Duplicates removed:', c['duplicate'])
 print(f"Errors: {c['bad order_time']} bad order_time, {c['bad actual_min']} bad actual_min, {c['impossible actual_min']} impossible actual_min")
 print('Rows loaded:', len(loaded))
+
+s= Counter(r['zone'] for r in loaded).most_common()
+print(s) # B
+b = Counter(r['status'] for r in loaded)
+print(b) # 7 same as first time

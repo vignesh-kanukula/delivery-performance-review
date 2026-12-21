@@ -2,9 +2,6 @@ from collections import Counter
 import csv
 from datetime import timedelta
 from helpers import safe_date, safe_int
-#1. 12 keys are in drivers dict
-#2. 9 rows will get unkownn, d99 will get unkown and all 21 will surive 
-# d99 and unknown 
 
 with open('deliveries_q4.csv') as file:
     deliveries = list(csv.DictReader(file))
@@ -49,6 +46,9 @@ for r in deliveries:
     r['promised_min'] = int(r['promised_min'])
     r['status'] = r['status'].strip().lower()
     loaded.append(r)
+#1. 12 keys are in drivers dict
+#2. 9 rows will get unkownn, d99 will get unkown and all 21 will surive 
+# d99 and unknown 
 
 with open('drivers.csv') as file:
     drivers = list(csv.DictReader(file))
@@ -61,7 +61,6 @@ for d in drivers:
     dict_drivers[d['driver_id']] = d['name']
 
 #dict_drivers = {d['driver_id']: d['name'] for d in drivers}
-clean_drivers = {}
 for l in loaded:
     l['driver_name'] = dict_drivers.get(l['driver_id'], 'unknown')
 

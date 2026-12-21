@@ -1,0 +1,65 @@
+delivery_id,reason
+100050,bad order_time
+100075,bad order_time
+100095,bad actual_min
+100104,duplicate
+100167,bad actual_min
+100208,bad actual_min
+100281,bad order_time
+100337,bad actual_min
+100361,duplicate
+100397,bad actual_min
+100439,duplicate
+100487,bad actual_min
+100592,duplicate
+100615,bad order_time
+100775,bad order_time
+100897,duplicate
+100898,bad actual_min
+100970,duplicate
+101004,bad actual_min
+101021,bad actual_min
+101057,bad actual_min
+101065,bad order_time
+101136,bad actual_min
+101229,duplicate
+101230,bad actual_min
+101364,duplicate
+101380,bad actual_min
+101513,impossible actual_min
+101569,duplicate
+101592,bad actual_min
+101717,duplicate
+101742,bad actual_min
+101780,bad actual_min
+101802,duplicate
+101967,bad actual_min
+102110,bad actual_min
+102226,bad actual_min
+102244,bad actual_min
+102275,impossible actual_min
+102415,bad actual_min
+102445,bad actual_min
+102475,impossible actual_min
+102548,duplicate
+102597,duplicate
+102605,bad order_time
+102646,impossible actual_min
+102713,impossible actual_min
+102723,bad order_time
+102803,bad actual_min
+102844,impossible actual_min
+102962,bad actual_min
+103003,bad actual_min
+103257,bad actual_min
+103297,bad order_time
+103343,bad actual_min
+103381,duplicate
+103421,bad actual_min
+103446,bad actual_min
+103452,bad actual_min
+103473,bad order_time
+103491,duplicate
+103501,bad actual_min
+103550,bad actual_min
+103647,bad actual_min

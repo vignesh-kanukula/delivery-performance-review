@@ -1,0 +1,6 @@
+day,hour,deliveries,late,late_pct,avg_min
+Friday,17,65,44,67.7,37.3
+Sunday,19,61,39,63.9,37.5
+Sunday,17,60,37,61.7,37.6
+Friday,19,95,57,60.0,35.0
+Friday,20,65,38,58.5,35.2

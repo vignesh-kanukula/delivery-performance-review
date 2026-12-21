@@ -30,3 +30,4 @@ odd = [r['order_time'] for r in deliveries if len(r['order_time']) !=16]
 print(len(odd))
 print(Counter(odd))
 
+
