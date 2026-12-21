@@ -124,11 +124,30 @@ ranked = sorted(deliveries_50, key=lambda x: x['late_pct'], reverse=True)
 for r in ranked:
     print(f"{r['driver']:<8} {r['deliveries']:>4} {r['late']:>4} {r['late_pct']:>5.1f}% {r['avg_min']:>5.1f}")
 
-os.makedirs('reports', exist_ok=True)
-with open('reports/driver_league.csv', 'w', newline='') as file:
-    writer = csv.DictWriter(file, fieldnames=['driver','deliveries','late','late_pct','avg_min'])
-    writer.writeheader()
-    writer.writerows(ranked)
+# os.makedirs('reports', exist_ok=True)
+# with open('reports/driver_league.csv', 'w', newline='') as file:
+#     writer = csv.DictWriter(file, fieldnames=['driver','deliveries','late','late_pct','avg_min'])
+#     writer.writeheader()
+#     writer.writerows(ranked)
 
-    
-    
+
+tomasz = [d for d in delivered if d['driver_name'] == 'Tomasz']    
+tomasz_days = [d['trade_day'] for d in tomasz]                       
+#print(max(tomasz_days))   
+
+not_mateo = [d for d in delivered if d['driver_name'] != 'Mateo']     # your line 1
+
+before = [d for d in not_mateo if 37 <= d['week'] <= 43]               # Sep–Oct
+after  = [d for d in not_mateo if 45 <= d['week'] <= 48]           # Nov: you fill in
+
+before_late = [d for d in before if d['actual_min'] > d['promised_min']]              # same late test as Level 3
+after_late  = [d for d in after if d['actual_min'] > d['promised_min']]
+
+print('Before:', len(before_late) * 100 / len(before))
+print('After: ', len(after_late) * 100 / len(after))
+
+with_mateo = after  = [d for d in delivered if 45 <= d['week'] <= 48]  
+after_late_mateo  = [d for d in with_mateo if d['actual_min'] > d['promised_min']]
+
+print('After: ', len(after_late_mateo) * 100 / len(with_mateo))
+
