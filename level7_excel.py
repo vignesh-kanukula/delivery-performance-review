@@ -13,6 +13,12 @@ import csv
 # 14 rows 
 # i didnt understand summary part 
 
+def to_number(v):
+    try:
+        return float(v)
+    except ValueError:
+        return v
+
 wb = Workbook()
 ws = wb.active
 ws.title = 'Summary'
@@ -21,14 +27,14 @@ with open('reports/weekly_trends.csv') as file:
     weeks = list(csv.DictReader(file))
     file.seek(0)
     for row in csv.reader(file):   
-       ws2.append(row)
+       ws2.append([to_number(v) for v in row])
 
 ws3 = wb.create_sheet('Drivers')
 with open('reports/driver_league.csv') as file:
     drivers = list(csv.DictReader(file))
     file.seek(0)
     for row in csv.reader(file):   
-        ws3.append(row)
+        ws3.append([to_number(v) for v in row])
 
 
 
