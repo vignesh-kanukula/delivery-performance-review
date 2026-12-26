@@ -47,3 +47,23 @@ HAVING COUNT(*) >= 30
 ORDER BY late_pct DESC
 LIMIT 5
 """)
+
+#Restate: one row per week; late %; last week's late %; the change.
+# 37 32 None None
+# 38 35 32 3
+# 39 30 35 -5
+run("""
+WITH weekly AS (
+    SELECT week,  AVG(late)*100 AS late_pct      -- your Q1 from Monday
+    FROM deliveries
+    GROUP BY week
+)
+SELECT week,
+       ROUND(late_pct,1),
+       LAG(late_pct) OVER (ORDER BY week) AS prev_pct,
+       ROUND(late_pct - LAG(late_pct) OVER (ORDER BY week), 1) AS change
+       FROM weekly
+ORDER BY week
+
+""")
+

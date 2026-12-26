@@ -3,4 +3,5 @@
 
 # Python cache files
 __pycache__/
+__notes.md__/
 *.pyc
