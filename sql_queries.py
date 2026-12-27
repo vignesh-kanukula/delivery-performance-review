@@ -99,7 +99,8 @@ SELECT driver,
        driver_pct,
        ROUND(SUM(late_count) OVER () * 100.0 / SUM(deliveries) OVER (), 1) AS team_pct,
        ROUND(driver_pct - (SUM(late_count) OVER () * 100.0 / SUM(deliveries) OVER ()), 1) AS vs_team,
-       RANK() OVER (ORDER BY driver_pct DESC) AS late_rank
+       RANK() OVER (ORDER BY late_count DESC) AS late_rank
+
 FROM drivers
 ORDER BY vs_team DESC
 """)
