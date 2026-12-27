@@ -67,3 +67,40 @@ ORDER BY week
 
 """)
 
+#Restate: one row per week, with that week's late count and the late count so far
+#week 37 - 91
+# week 38 - 91+ 101
+# week 39 - 91+101+87
+run("""
+WITH weekly AS (
+    SELECT week, SUM(late) AS late_count      
+    FROM deliveries
+    GROUP BY week
+)
+SELECT week,
+       late_count,
+       SUM(late_count) OVER (ORDER BY week) AS running_late
+FROM weekly
+ORDER BY week
+""")
+
+# Part 3: each driver's late % next to the team average
+#Restate: one row per driver (50+ deliveries), with the driver's late %, 
+# the team late %, and the difference.
+run("""
+WITH drivers AS (
+    SELECT driver,COUNT(*) AS deliveries, SUM(late) AS late_count, ROUND(AVG(late)*100.0,1)AS driver_pct 
+    FROM deliveries
+    GROUP BY driver
+    HAVING COUNT(*) >= 50
+)
+SELECT driver,
+       late_count,
+       driver_pct,
+       ROUND(SUM(late_count) OVER () * 100.0 / SUM(deliveries) OVER (), 1) AS team_pct,
+       ROUND(driver_pct - (SUM(late_count) OVER () * 100.0 / SUM(deliveries) OVER ()), 1) AS vs_team,
+       RANK() OVER (ORDER BY driver_pct DESC) AS late_rank
+FROM drivers
+ORDER BY vs_team DESC
+""")
+
