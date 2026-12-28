@@ -17,3 +17,16 @@ What the result tells a manager:
 18:00 is the busiest hour on 6 of 7 days. Saturday peaks an hour later, at 19:00.
 Friday and Saturday are about twice as busy at peak as Monday–Thursday (105–106 against 44–58).
 The roster link: your labour planner showed staff shortages around 17:00–22:00 on Friday and Saturday. That's the same window.
+
+Mateo has no zone D row: he made fewer than 30 deliveries there, so HAVING filtered him out. Check later why: is he kept out of the hardest zone on purpose?
+Every driver is at 70% or more late in zone D, even Aoife and Grace, who are the best elsewhere. That proves zone D is a problem with the zone's promise time, not with the drivers. That's a strong line for your memo.
+
+
+What it shows:
+
+Mateo is rank 1 in every zone he works (A, B, C). His problem isn't one hard zone. It's everywhere, which points to training or route knowledge, not the zones.
+Omar and Jack appear in the top 3 of three zones each. After Mateo, they're the consistent slower drivers, worth a quiet coaching conversation.
+In zone D, the "best" top 3 are still 81–90% late. That confirms it again: zone D's 40-minute promise is the problem.
+
+
+What this adds to your story: before, you showed the team's late % jumped from week 44. Now you've shown that every single driver had their worst week in that same window. That's the strongest proof yet that the November problem was team-wide (fewer fast drivers, the clocks going back, rush pressure), not one person.
