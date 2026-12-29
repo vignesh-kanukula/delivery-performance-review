@@ -56,3 +56,47 @@ JOIN weeks_per_driver w ON d.driver = w.driver
 ORDER BY d.driver
 """)
 
+# Q1: late % by time slot
+# Restate: one row per time slot (4 rows), with deliveries and late %. CASE builds the slot from hour.
+# predictions 
+# 1. every day rush slots from 5pm to 9pm should be most deliveries
+# 2. evening slots be worst with more deliveries
+# 3. lat night should be better than rush with less orders, with less order zone d shouldnt be much worse than rush slots
+
+run("""
+SELECT 
+    CASE 
+        WHEN hour BETWEEN 10 AND 14 THEN 'lunch'
+        WHEN hour BETWEEN 15 AND 16 THEN 'afternoon'
+        WHEN hour BETWEEN 17 AND 21 THEN 'evening'
+        ELSE 'late night'
+    END AS slot,
+    COUNT(*) AS delivery_count,SUM(late) as late_count,round(AVG(late)*100,1) AS late_pct
+FROM deliveries
+GROUP BY slot
+""")
+
+run("""
+SELECT hour, COUNT(*) FROM deliveries GROUP BY hour ORDER BY hour
+""")
+
+#Q2: weekday vs weekend
+#Restate: 2 rows, weekday and weekend, with deliveries and late %. CASE on weekday: Saturday and Sunday are the weekend.
+#predictions :
+# weekends are more busy , with highest number of orders and late orders
+run("""
+SELECT 
+    CASE 
+       WHEN weekday IN ('Friday','Saturday','Sunday') THEN 'Fri–Sun' ELSE 'Mon–Thu' END AS days,
+    COUNT(*) AS delivery_count,SUM(late) as late_count,round(AVG(late)*100,1) AS late_pct
+FROM deliveries
+GROUP BY days
+""")
+
+# Then Q3, late % by month, using strftime('%m', trade_day):
+#predictions: in october tomsaz leftthen late started increasing it should be november . october and september
+run("""
+SELECT strftime('%m', trade_day) AS month,COUNT(*) AS deliveries, round(AVG(late)*100,1) AS late_pct
+FROM deliveries
+GROUP BY month
+""")
