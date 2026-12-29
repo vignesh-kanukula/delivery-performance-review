@@ -30,3 +30,12 @@ In zone D, the "best" top 3 are still 81–90% late. That confirms it again: zon
 
 
 What this adds to your story: before, you showed the team's late % jumped from week 44. Now you've shown that every single driver had their worst week in that same window. That's the strongest proof yet that the November problem was team-wide (fewer fast drivers, the clocks going back, rush pressure), not one person.
+
+
+Memo line: "Friday to Sunday carries 57% of deliveries and 64% of late ones, 10 points worse than Monday to Thursday. Extra driver cover belongs on those three evenings."
+
+How it fits your story:
+
+September → October: +2 points, small
+October → November: +18 points. The big break comes right after Tomasz left on 31 October and the clocks went back.
+Memo line: "Late deliveries rose from about a third in September–October to more than half in November."
