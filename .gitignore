@@ -4,4 +4,5 @@
 # Python cache files
 __pycache__/
 __notes.md__/
+__timed_sql_test.py__/
 *.pyc
