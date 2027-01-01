@@ -5,6 +5,9 @@
 ## The question
 The manager's question: complaints rose in November. Is it really getting worse? Since when? Why?
 
+## Manager memo
+One-page summary of the findings and recommendations: [memo.md](memo.md)
+
 ## The data
 3,701 rows, 12 weeks, 12 drivers. What was messy: duplicates, bad times, impossible values, mixed-case statuses, unknown driver IDs.
 
@@ -71,3 +74,7 @@ SQL version (same results in SQLite):
 
 ## Tools
 Python (csv, collections, statistics, datetime, openpyxl), SQLite, Git
+
+## Manager memo
+
+One-page summary of the findings and recommendations: [memo.md](memo.md)
