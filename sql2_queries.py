@@ -100,3 +100,28 @@ SELECT strftime('%m', trade_day) AS month,COUNT(*) AS deliveries, round(AVG(late
 FROM deliveries
 GROUP BY month
 """)
+
+
+#Q1: "12-week average" means the average of the 12 weekly late %s. It is not the overall late % (all late deliveries ÷ all deliveries). The two give different numbers. You'll need to decide which one the question means, and say why.
+# restate: ne row per week, with columns week and late_pct, keeping only the weeks where late_pct is above the average.
+# avg 12 week late % is 41%
+# around 5-7 will be above 12 week avg, because late pct% from week 44
+run("""
+SELECT week, round(AVG(late)*100,1) AS late_pct, (SELECT AVG(late)*100 FROM deliveries )AS avg_late
+FROM deliveries 
+GROUP BY week 
+HAVING late_pct > avg_late
+
+""")
+
+run("""
+WITH weekly AS(
+SELECT week, AVG(late)*100 AS late_pct
+FROM deliveries
+GROUP BY week
+)
+SELECT week, late_pct
+FROM weekly
+WHERE late_pct > (SELECT AVG(late_pct) FROM weekly)
+""")
+
